@@ -33,7 +33,7 @@ AstroVerse is a modern and interactive space exploration website built using **H
 ## 📂 Project Structure
 
 ```text
-space-explorer-pro/
+javascript-space-explorer/
 │
 ├── index.html
 ├── style.css
