@@ -110,7 +110,7 @@ Add screenshots of your project here.
 1. Clone the repository
 
 ```bash
-git clone https://github.com/Iqbolshoh/space-explorer-pro.git
+git clone https://github.com/Iqbolshoh/javascript-space-explorer.git
 ```
 
 2. Open the project folder
