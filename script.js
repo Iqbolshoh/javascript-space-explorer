@@ -44,9 +44,13 @@ counters.forEach(counter => {
 
     const targetText = counter.innerText;
 
-    const target = parseInt(targetText.replace(/\D/g, ""));
+    const match = targetText.match(/^([\d.]+)(.*)$/);
 
-    if (isNaN(target)) return;
+    if (!match) return;
+
+    const target = parseFloat(match[1]);
+    const suffix = match[2];
+    const decimals = (match[1].split(".")[1] || "").length;
 
     let count = 0;
 
@@ -58,7 +62,7 @@ counters.forEach(counter => {
 
             count += speed;
 
-            counter.innerText = Math.floor(count);
+            counter.innerText = Math.min(count, target).toFixed(decimals) + suffix;
 
             requestAnimationFrame(updateCounter);
 
@@ -115,18 +119,22 @@ revealElements.forEach(element => {
 // CURSOR GLOW
 // ======================
 
-const glow = document.createElement("div");
+if (window.matchMedia("(pointer: fine)").matches) {
 
-glow.classList.add("cursor-glow");
+    const glow = document.createElement("div");
 
-document.body.appendChild(glow);
+    glow.classList.add("cursor-glow");
 
-document.addEventListener("mousemove", e => {
+    document.body.appendChild(glow);
 
-    glow.style.left = e.clientX + "px";
-    glow.style.top = e.clientY + "px";
+    document.addEventListener("mousemove", e => {
 
-});
+        glow.style.left = e.clientX + "px";
+        glow.style.top = e.clientY + "px";
+
+    });
+
+}
 
 
 // ======================
@@ -178,6 +186,12 @@ buttons.forEach(button => {
             ripple.remove();
         }, 600);
 
+        const target = document.querySelector(button.dataset.scroll || "");
+
+        if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+        }
+
     });
 
 });
@@ -189,7 +203,7 @@ buttons.forEach(button => {
 
 window.addEventListener("mousemove", e => {
 
-    const planet = document.querySelector(".planet");
+    const planet = document.querySelector(".hero-image");
 
     if (!planet) return;
 
@@ -206,7 +220,7 @@ window.addEventListener("mousemove", e => {
 // NAV ACTIVE LINK
 // ======================
 
-const sections = document.querySelectorAll("section");
+const sections = document.querySelectorAll("section[id], footer[id]");
 const navLinks = document.querySelectorAll("nav a");
 
 window.addEventListener("scroll", () => {
@@ -217,7 +231,8 @@ window.addEventListener("scroll", () => {
 
         const sectionTop = section.offsetTop;
 
-        if (scrollY >= sectionTop - 200) {
+        if (scrollY >= sectionTop - 200 ||
+            window.innerHeight + scrollY >= document.body.scrollHeight - 2) {
             current = section.getAttribute("id");
         }
 
@@ -227,10 +242,7 @@ window.addEventListener("scroll", () => {
 
         link.classList.remove("active");
 
-        if (
-            link.getAttribute("href")
-            .includes(current)
-        ) {
+        if (current && link.getAttribute("href") === "#" + current) {
             link.classList.add("active");
         }
 
@@ -259,24 +271,6 @@ if (title) {
     );
 
 }
-
-
-// ======================
-// FLOATING PLANETS
-// ======================
-
-const planets = document.querySelectorAll(".planet-circle");
-
-planets.forEach((planet, index) => {
-
-    setInterval(() => {
-
-        planet.style.transform =
-            `translateY(${Math.sin(Date.now()/500 + index)*8}px)`;
-
-    }, 20);
-
-});
 
 
 // ======================

@@ -26,14 +26,17 @@ Plain **HTML, CSS and JavaScript**. No build step, no dependencies. ⚡
 
 ## ✨ Features
 
-- 🌌 **Animated star field:** a fixed background of stars that slowly drifts upward.
-- 🪐 **Glowing hero planet:** a rotating neon planet next to the "Explore The Universe" headline, which fades in on load.
+- 🌌 **Animated star field:** a fixed background of stars that slowly drifts upward, with a shooting star every 2.5 seconds.
+- 🪐 **Glowing hero planet:** a rotating neon planet next to the "Explore The Universe" headline, which fades in on load. The planet follows the mouse with a light parallax.
+- 🔘 **Working buttons:** "Explore" and "Start Journey" scroll to the planets, "Watch Mission" to the missions, each with a ripple on click.
 - 📊 **Counting stats:** 8 planets, 200+ missions, 1000+ discoveries and a 13.8B-year-old universe count up when the page opens.
-- 🌍 **Solar System cards:** six planets with real images, short descriptions and a lift + zoom effect on hover.
+- 🌍 **Solar System cards:** six planets with real NASA images, short descriptions and a lift + zoom effect on hover.
 - 🛰 **Featured missions:** Apollo 11, Voyager 1 and Artemis.
-- 🖼 **Galaxy gallery:** large image cards with a caption overlay, a zoom and a neon glow on hover.
+- 🖼 **Galaxy gallery:** large lazy-loaded image cards with a caption overlay, a zoom and a neon glow on hover.
 - 💡 **Rotating space facts:** ten facts, a new one every 4 seconds.
 - 🎬 **Scroll reveal:** cards slide up and fade in as they enter the screen.
+- 🧭 **Active menu link:** the header highlights the section you are reading.
+- 💫 **Cursor glow:** a soft light follows the mouse on desktop (skipped on touch screens).
 - 🧊 **Glassmorphism:** translucent, blurred cards and a blurred sticky header.
 - 📱 **Responsive:** the grids collapse to two and then one column on tablets and phones.
 
@@ -79,7 +82,7 @@ Plain **HTML, CSS and JavaScript**. No build step, no dependencies. ⚡
 4. 🛰 **Missions:** three landmark missions.
 5. 🖼 **Galaxy Gallery:** Milky Way, Andromeda, Black Hole and Nebula.
 6. 💡 **Space Fact:** a fact box that changes every 4 seconds.
-7. 📬 **Footer:** about text, navigation and link columns.
+7. 📬 **Footer:** about text, section links, NASA links and my social profiles.
 
 The header links jump to each section with smooth scrolling.
 
